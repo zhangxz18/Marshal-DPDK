@@ -1,0 +1,6 @@
+logs/
+figures/
+build/
+testbed.env
+**/__pycache__/
+*.pyc

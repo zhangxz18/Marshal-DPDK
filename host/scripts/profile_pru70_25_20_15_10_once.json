@@ -1,0 +1,65 @@
+{
+  "common_env": {
+    "APP": "/tmp/fap_nsdi27_20260916/fap-pru-bdp4",
+    "DURATION": "2",
+    "CPU_STRICT_ISOLATION": "1"
+  },
+  "logical_rates_gbps": [
+    25,
+    20,
+    15,
+    10
+  ],
+  "method_env": {
+    "marshal": {
+      "PACING": "on",
+      "FPCC_WINDOW_GAIN": "1",
+      "FPCC_Q0_MAX": "0.5",
+      "FPCC_EWMA_ALPHA": "0.05"
+    }
+  },
+  "scenarios": {
+    "homogeneous": {
+      "switch_config": "config_dualswitch_70g_25_20_15_10.py",
+      "stages": 1,
+      "control_bases_us": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "measured_bases_us": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "method_env": {
+        "marshal": {
+          "FPCC_UPDATE_INTERVALS_US": "44,44,44,44"
+        }
+      }
+    },
+    "heterogeneous": {
+      "switch_config": "config_dualswitch_70g_25_20_15_10_14stage.py",
+      "stages": 14,
+      "control_bases_us": [
+        20,
+        20,
+        20,
+        30.85
+      ],
+      "measured_bases_us": [
+        10,
+        10,
+        10,
+        20.85
+      ],
+      "method_env": {
+        "marshal": {
+          "FPCC_UPDATE_INTERVALS_US": "44,44,44,54.85"
+        }
+      }
+    }
+  }
+}
